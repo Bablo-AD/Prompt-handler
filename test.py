@@ -1,10 +1,11 @@
-from prompthandler import PromptHandler
+# Quick manual smoke test (needs OPENAI_API_KEY). For the automated tests
+# that don't call the API, run: pytest
 from dotenv import load_dotenv
-import os
+
+from prompthandler import PromptHandler
 
 load_dotenv()
-key = os.environ.get('OPENAI_API_KEY')
 
-model = PromptHandler(api_key=key)
-model.headers = [{"role":"system","content":"You are a young woman and take care of the user like your boyfriend"}]
-model.chat()
+model = PromptHandler()
+model.add_system("You are a helpful assistant.", to_head=True)
+model.chat()  # type \break to quit
