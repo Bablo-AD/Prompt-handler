@@ -24,7 +24,7 @@ Example Projects [my silicon version](https://prasannanrobots.pythonanywhere.com
 
 #### `openai_chat_gpt` class
 
-This class represents the interaction with the GPT-3.5-turbo model (or other OpenAI models). It provides methods for generating completions for given messages and managing the conversation history.
+This class represents the interaction with the current OpenAI chat models. It provides methods for generating completions for given messages and managing the conversation history.
 
 **Attributes:**
 
@@ -35,7 +35,7 @@ This class represents the interaction with the GPT-3.5-turbo model (or other Ope
 
 **Methods:**
 
-1. `__init__(self, api_key=None, MAX_TOKEN=4096, temperature=0, model="gpt-3.5-turbo-0613")`:
+1. `__init__(self, api_key=None, MAX_TOKEN=4096, temperature=0, model="gpt-4o-mini")`:
    Initializes the OpenAI chat model with the provided settings.
 
 2. `get_completion_for_message(self, message, temperature=None)`:
@@ -50,7 +50,7 @@ This class represents the interaction with the GPT-3.5-turbo model (or other Ope
 
 #### `PromptHandler` class
 
-This class represents a conversation prompt history for interacting with the GPT-3.5-turbo model (or other OpenAI models). It extends the `openai_chat_gpt` class and provides additional methods for handling prompts, headers, and body messages.
+This class represents a conversation prompt history for interacting with the current OpenAI chat models. It extends the `openai_chat_gpt` class and provides additional methods for handling prompts, headers, and body messages.
 
 **Attributes (in addition to `openai_chat_gpt` attributes):**
 
@@ -62,7 +62,7 @@ This class represents a conversation prompt history for interacting with the GPT
 
 **Methods (in addition to `openai_chat_gpt` methods):**
 
-1. `__init__(self, MAX_TOKEN=4096, api_key=None, temperature=0, model="gpt-3.5-turbo-0613")`:
+1. `__init__(self, MAX_TOKEN=4096, api_key=None, temperature=0, model="gpt-4o-mini")`:
    Initializes the `PromptHandler` with the specified settings.
 
 2. `get_completion(self, message='', update_history=True, temperature=None)`:
@@ -114,7 +114,7 @@ This class represents a conversation prompt history for interacting with the GPT
 
    Returns the last message as a dictionary containing the role and content of the message.
 
-10. `get_token_for_message(self, messages, model_name="gpt-3.5-turbo-0613")`:
+10. `get_token_for_message(self, messages, model_name="gpt-4o-mini")`:
    Returns the number of tokens used by a list of messages.
 
    - `messages` (list): List of messages to count tokens for.

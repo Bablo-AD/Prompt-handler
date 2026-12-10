@@ -6,7 +6,7 @@ class PromptHandler(openai_chat_gpt):
     This class represents a conversation prompt history for interacting with the GPT-3.5-turbo model (or other OpenAI models).
     """
 
-    def __init__(self, MAX_TOKEN=4096, api_key=None, temperature=0, model="gpt-3.5-turbo-0613",calibration_type="summary"):
+    def __init__(self, MAX_TOKEN=4096, api_key=None, temperature=0, model="gpt-4o-mini", calibration_type="summary"):
         """
         Initializes the PromptHandler with the specified settings.
 
@@ -227,7 +227,7 @@ class PromptHandler(openai_chat_gpt):
         """
         return self.messages[-1]
 
-    def get_token_for_message(self, messages, model_name="gpt-3.5-turbo-0613"):
+    def get_token_for_message(self, messages, model_name=None):
         """
         Returns the number of tokens used by a list of messages.
 
@@ -238,20 +238,23 @@ class PromptHandler(openai_chat_gpt):
         Returns:
             int: The number of tokens used by the provided list of messages.
         """
+        if model_name is None:
+            model_name = self.model
         try:
             encoding = tiktoken.encoding_for_model(model_name)
         except KeyError:
             encoding = tiktoken.get_encoding("cl100k_base")
-        if model_name == "gpt-3.5-turbo-0613":  # note: future models may deviate from this
-            num_tokens = 0
-            for message in messages:
-                num_tokens += 4  # every message follows <im_start>{role/name}\n{content}<im_end>\n
-                for key, value in message.items():
-                    num_tokens += len(encoding.encode(value))
-                    if key == "name":  # if there's a name, the role is omitted
-                        num_tokens += -1  # role is always required and always 1 token
-            num_tokens += 2  # every reply is primed with <im_start>assistant
-            return num_tokens
-        else:
-            raise NotImplementedError(f"""num_tokens_from_messages() is not presently implemented for model {model}.
-        See https://github.com/openai/openai-python/blob/main/chatml.md for information on how messages are converted to tokens.""")
+        # Per-message overhead for current chat models (OpenAI cookbook,
+        # "How to count tokens with tiktoken"). The old code only handled
+        # gpt-3.5-turbo-0613 and raised for every other model.
+        tokens_per_message = 3
+        tokens_per_name = 1
+        num_tokens = 0
+        for message in messages:
+            num_tokens += tokens_per_message
+            for key, value in message.items():
+                num_tokens += len(encoding.encode(str(value)))
+                if key == "name":
+                    num_tokens += tokens_per_name
+        num_tokens += 3  # every reply is primed with <|start|>assistant<|message|>
+        return num_tokens

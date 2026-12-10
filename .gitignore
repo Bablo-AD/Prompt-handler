@@ -5,3 +5,7 @@ test.py
 notebook.ipynb
 prompthandler.egg-info
 dist
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
